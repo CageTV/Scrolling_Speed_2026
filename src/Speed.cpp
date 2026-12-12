@@ -48,12 +48,22 @@ namespace Speed
 
 		float ModNow(RE::Actor* a) { return a ? a->GetActorValueModifier(kMod, kAV) : 0.0f; }
 
+		// Slot 06 of ActorValueOwner (modifier, value, amount): the alandtse CommonLibSSE-NG calls it ModActorValue, the older one (Skyrim VR) RestoreActorValue.
+		void ModAV(RE::ActorValueOwner* a_owner, RE::ACTOR_VALUE_MODIFIER a_mod, RE::ActorValue a_av, float a_amount)
+		{
+#ifdef SS_LEGACY_COMMONLIB
+			a_owner->RestoreActorValue(a_mod, a_av, a_amount);
+#else
+			a_owner->ModActorValue(a_mod, a_av, a_amount);
+#endif
+		}
+
 		// the game recalculates the movement speed when the carry weight changes; the Papyrus original nudged InventoryWeight the same way
 		void Nudge(RE::Actor* a)
 		{
 			if (auto* owner = a->AsActorValueOwner()) {
-				owner->ModActorValue(kMod, RE::ActorValue::kInventoryWeight, 1.0f);
-				owner->ModActorValue(kMod, RE::ActorValue::kInventoryWeight, -1.0f);
+				ModAV(owner, kMod, RE::ActorValue::kInventoryWeight, 1.0f);
+				ModAV(owner, kMod, RE::ActorValue::kInventoryWeight, -1.0f);
 			}
 		}
 
@@ -67,7 +77,7 @@ namespace Speed
 				return;
 			}
 			if (auto* owner = a->AsActorValueOwner()) {
-				owner->ModActorValue(kMod, kAV, diff);
+				ModAV(owner, kMod, kAV, diff);
 			}
 			s.delta = a_target;
 			Nudge(a);
@@ -226,7 +236,11 @@ namespace Speed
 			Refresh();
 			if (Config::Get().notify) {  // only when the level really changed, and a queued note is replaced instead of stacking up
 				const auto text = std::format("Speed {} / {} ({:.0f}%)", level, Top(), CurrentPercent());
+#if __has_include(<RE/S/SendHUDMessage.h>)
 				RE::SendHUDMessage::ShowHUDMessage(text.c_str(), nullptr, true);
+#else
+				RE::DebugNotification(text.c_str());
+#endif
 			}
 		}
 	}

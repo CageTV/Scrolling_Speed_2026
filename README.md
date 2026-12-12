@@ -13,7 +13,7 @@ Mouse-wheel walking / running / riding speed for Skyrim SE/AE (1.7.x included). 
 * Before uninstalling press "Reset and remove all modifiers" in the menu.
 
 ## Install
-Needs SKSE64, Address Library for SKSE Plugins, and (for the settings page) SKSE Menu Framework. Built for Skyrim SE / AE including 1.7.x (tested on 1.7.104; not VR). Put `SKSE/Plugins/ScrollingSpeed2026.dll` in your Data folder (or install the zip with your mod manager). Settings are created on first start in `Data/SKSE/Plugins/ScrollingSpeed2026.json`. Disable the old Scrolling Speed (Arindel, Papyrus) and Scrolling Speed NG when you use this one.
+Needs SKSE64, Address Library for SKSE Plugins, and (for the settings page) SKSE Menu Framework. Built for Skyrim SE / AE including 1.7.x (tested on 1.7.104). The installer's first page picks the DLL: *new* for Skyrim 1.6.1170 and newer, *older* for Skyrim VR and 1.6.1130 and older (not tested on VR, where the mouse wheel may not be available). Install the zip with your mod manager, or put the chosen `SKSE/Plugins/ScrollingSpeed2026.dll` in your Data folder. Settings are created on first start in `Data/SKSE/Plugins/ScrollingSpeed2026.json`. Disable the old Scrolling Speed (Arindel, Papyrus) and Scrolling Speed NG when you use this one.
 
 ## Credits and licence
 **Based on [Scrolling Speed - adjust running speed with mouse wheel](https://www.nexusmods.com/skyrim/mods/65570) by SirArindel (Arindel).**
